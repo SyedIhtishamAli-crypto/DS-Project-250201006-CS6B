@@ -2,7 +2,7 @@
 
 Semester project for **209111 – Data Structures** (Fall 2026), Department of Computing, Institute of Space Technology.
 
-> **Status:** work in progress. Sections marked *(pending)* are filled in as the project develops.
+
 
 ## Author
 
@@ -50,18 +50,42 @@ Genre filtering is O(N) for all three, since genre is not the key.
 
 ## Build and Run
 
-*(pending: commands added once the source code is committed)*
+Compile with any standard C++11 (or newer) compiler:
+
+```bash
+g++ -O3 -std=c++11 src/main.cpp -o cinescope
+./cinescope
+```
 
 ## Repository Structure
 
 - `src/` : C++ source code (data structures, generator, benchmark harness, CLI)
-- `data_scripts/` : dataset generation
-- `benchmarks/` : CSV results and plots
+- `benchmarks/` : CSV results and performance plots
 - `report/` : technical report (PDF)
 
 ## Benchmark Summary
 
-*(pending: results table added after benchmarking)*
+Execution times measured in **milliseconds (ms)** across dataset scales $N \in \{10\text{k}, 25\text{k}, 50\text{k}, 100\text{k}\}$:
 
+| Scale ($N$) | Operation | DS1: Dynamic Array (ms) | DS2: BST (ms) | DS3: Hash Map (ms) |
+| :--- | :--- | :---: | :---: | :---: |
+| **10,000** | Bulk Insert | **0.4836** | 1.7607 | 1.2369 |
+| **10,000** | 10k ID Lookups | 23.7794 | 0.6426 | **0.1742** |
+| **10,000** | 50x Genre Filter | **0.9497** | 7.2592 | 8.9628 |
+| **10,000** | 10k Mixed Stress | **25.7164** | 79.9938 | 94.0203 |
+| **25,000** | Bulk Insert | **1.1424** | 7.1893 | 5.2565 |
+| **25,000** | 10k ID Lookups | 122.1680 | 1.2835 | **0.2140** |
+| **25,000** | 50x Genre Filter | **2.5051** | 22.6219 | 16.6405 |
+| **25,000** | 10k Mixed Stress | **106.5320** | 231.6080 | 178.6580 |
+| **50,000** | Bulk Insert | **2.6038** | 12.8522 | 6.2987 |
+| **50,000** | 10k ID Lookups | 334.8670 | 2.2867 | **0.4200** |
+| **50,000** | 50x Genre Filter | **5.4170** | 62.1667 | 34.6992 |
+| **50,000** | 10k Mixed Stress | **282.8240** | 565.2270 | 332.7120 |
+| **100,000** | Bulk Insert | **5.6494** | 32.4471 | 14.4739 |
+| **100,000** | 10k ID Lookups | 676.9050 | 2.8317 | **0.2489** |
+| **100,000** | 50x Genre Filter | **11.0385** | 158.4410 | 75.0644 |
+| **100,000** | 10k Mixed Stress | **586.0080** | 1902.6300 | 1373.3200 |
 
+## AI / Reference Declaration
 
+AI tools (Gemini and Claude) were utilized for architectural brainstorming, reviewing C++ memory management, and structuring documentation templates. All data structures (`DynamicArray`, `MovieBST`, `MovieHashMap`), benchmarking instrumentation, and empirical evaluations were compiled, verified, and analyzed by the author.
